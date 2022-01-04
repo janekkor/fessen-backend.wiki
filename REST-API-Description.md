@@ -1,7 +1,7 @@
 ### Endpoints:
 
 @PostMapping("/familymeals")
-List<Meal> retrieveAllMealsForFamily(@RequestBody String familyCode) - familyCode is a simple String parameter, not JSON!
+List<Meal> retrieveAllMealsForFamily(@RequestBody String familyCode) - familyCode is a simple String parameter, not JSON! i.e. korolko
 
 	
 @PostMapping("/familymembers")
@@ -12,8 +12,11 @@ List<Member> retrieveAllMembersForFamily(@RequestBody String familyCode) - famil
 List<Schedule> retrieveSchedules(@RequestBody String familyCode) - familyCode is a simple String parameter, not JSON!
 
 @PostMapping("/familydateschedule")
-public Schedule retrieveScheduleForFamilyAndDate(@RequestBody FamilyDate familyDate) - 
-
+public Schedule retrieveScheduleForFamilyAndDate(@RequestBody FamilyDate familyDate) - familyDate is a JSON String with familyCode and day i.e.
+{
+"familyCode": "korolko",
+"day": "2022-08-01"
+}
 	
 @PostMapping("/saveschedule")
 public Schedule newSchedule(@RequestBody Schedule schedule) 

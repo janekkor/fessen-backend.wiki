@@ -19,11 +19,33 @@ public Schedule retrieveScheduleForFamilyAndDate(@RequestBody FamilyDate familyD
 }
 	
 @PostMapping("/saveschedule")
-public Schedule newSchedule(@RequestBody Schedule schedule) 
+public Schedule newSchedule(@RequestBody Schedule schedule) - schedule as a JSON String where schedule-id and schedule-modTime does not need to be filled. The dates can be in the following format: "2021-12-19" (time part does not have to be specified) i.e.
+{
+    "id": 0,
+    "member": {
+        "id": 1,
+        "name": "Ewelinka",
+        "creationTime": "2021-12-19T00:00:00.000+0100",
+        "modTime": "2021-12-19T00:00:00.000+0100",
+        "modUser": "admin"
+    },
+    "meal": {
+        "id": 1,
+        "name": "Pizza",
+        "description": "Pizza mniam mniam",
+        "creationTime": "2021-12-19T00:00:00.000+0100",
+        "modTime": "2021-12-19T00:00:00.000+0100",
+        "modUser": "admin"
+    },
+    "day": "2022-09-01",
+    "creationTime": "2021-12-19T00:00:00.000+0100",
+    "modTime": "",
+    "modUser": "admin"
+}
 
 	
 @PostMapping("/deleteschedule")
-public boolean deleteSchedule(@RequestBody Schedule schedule) 
+public boolean deleteSchedule(@RequestBody Schedule schedule) - same as saveschedule but I am still not sure, if id needs to be there, somehow the schedule needs to be found - we'll need to clarify that
 
 	
 @GetMapping("/login")
